@@ -1,6 +1,6 @@
 # מסע האותיות — Letters & Colors
 
-Hebrew learning and drawing game for children. Includes a missing-letter game with three difficulty levels, separate initial/final-letter quizzes, 100 coloring pictures, freehand brush and eraser layers, adjustable brush preview, and PNG download.
+Hebrew learning and drawing game for children. Includes a missing-letter game with three difficulty levels and 10 random words from a 60-word bank, separate initial/final-letter quizzes, 100 coloring pictures, freehand brush and eraser layers, adjustable brush preview, and PNG download.
 
 ## Run locally
 
