@@ -36,9 +36,10 @@ function welcome(){
 /** Mode selection is separate from the quiz; player details remain in memory. */
 function chooseGame(){
  window.speechSynthesis?.cancel();
- app.innerHTML=`<section class="results card"><span class="eyebrow">עולם של אותיות וצבעים</span><h1 tabindex="-1">${escapeHtml(state.name)}, במה נשחק?</h1><p>10 שאלות בכל משחק אותיות, או זמן ליצור ולצבוע!</p><div class="mode-options"><button class="mode-card" data-mode="start"><span aria-hidden="true">✦</span><strong>באיזו אות מתחיל?</strong><small>מגלים את האות הראשונה במילה</small></button><button class="mode-card" data-mode="end"><span aria-hidden="true">★</span><strong>באיזו אות מסתיים?</strong><small>מגלים את האות האחרונה במילה</small></button><button class="mode-card coloring-mode" id="coloring"><span aria-hidden="true">🎨</span><strong>מציירים בצבעים</strong><small>צובעים ציור או מציירים בדף חופשי</small></button></div></section>`;
+ app.innerHTML=`<section class="results card"><span class="eyebrow">עולם של אותיות וצבעים</span><h1 tabindex="-1">${escapeHtml(state.name)}, במה נשחק?</h1><p>10 שאלות בכל משחק אותיות, או זמן ליצור ולצבוע!</p><div class="mode-options"><button class="mode-card" data-mode="start"><span aria-hidden="true">✦</span><strong>באיזו אות מתחיל?</strong><small>מגלים את האות הראשונה במילה</small></button><button class="mode-card" data-mode="end"><span aria-hidden="true">★</span><strong>באיזו אות מסתיים?</strong><small>מגלים את האות האחרונה במילה</small></button><button class="mode-card missing-mode" id="missing"><span aria-hidden="true">🧩</span><strong>האות הנעלמת</strong><small>משלימים מילים בשלוש רמות</small></button><button class="mode-card coloring-mode" id="coloring"><span aria-hidden="true">🎨</span><strong>מציירים בצבעים</strong><small>צובעים ציור או מציירים בדף חופשי</small></button></div></section>`;
  app.querySelector('h1').focus();
  app.querySelector('#coloring').onclick=showColoring;
+ app.querySelector('#missing').onclick=showMissingLevels;
  app.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>startGame(button.dataset.mode)));
 }
 /** @param {GameMode} mode */

@@ -60,6 +60,7 @@ function showFreeDrawing(drawing=null){
   if(drawing)app.querySelector('#fill').setAttribute('aria-pressed',String(artwork.tool==='fill'));
   regions.forEach(region=>{region.setAttribute('tabindex',artwork.tool==='fill'?'0':'-1');region.style.pointerEvents=artwork.tool==='fill'?'auto':'none';});
   canvas.classList.toggle('fill-mode',artwork.tool==='fill');
+  canvas.dataset.tool=artwork.tool;
   cursor.setAttribute('r',String(artwork.width/2));if(artwork.tool==='fill')cursor.style.display='none';
   app.querySelector('#brush').setAttribute('aria-pressed',String(artwork.tool==='brush'));
   app.querySelector('#eraser').setAttribute('aria-pressed',String(artwork.tool==='eraser'));
@@ -99,6 +100,7 @@ function showFreeDrawing(drawing=null){
   }
   active.path.setAttribute('d',strokePath(active.stroke));
  });
+ canvas.addEventListener('pointerenter',event=>{const point=pointFromEvent(event);cursor.setAttribute('cx',String(point.x));cursor.setAttribute('cy',String(point.y));cursor.style.display=artwork.tool==='fill'?'none':'';});
  canvas.addEventListener('pointerleave',()=>{cursor.style.display='none';});
  canvas.addEventListener('pointerup',event=>{if(active?.pointerId===event.pointerId)finishStroke();});
  canvas.addEventListener('pointercancel',event=>{if(active?.pointerId===event.pointerId)finishStroke();});
