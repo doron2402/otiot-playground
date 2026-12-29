@@ -26,7 +26,7 @@ for(let run=0;run<500;run++){
   assert.ok(q.choices.includes(q.answer));
   const index=letters.findIndex(([letter])=>letter===q.answer);
   assert.equal(q.name,letters[index][1]);
-  assert.equal(q.audio,'assets/letter-audio/'+String(index+1).padStart(2,'0')+'.mp3');
+  assert.equal(q.audio,'assets/letter-audio/'+String(index+1).padStart(2,'0')+'.mp3?v=noa1');
   seen.add(q.answer);
  }
 }
