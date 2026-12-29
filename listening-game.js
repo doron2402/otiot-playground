@@ -12,7 +12,7 @@ let listeningAudio=null;
 function stopListeningAudio(){if(listeningAudio){listeningAudio.pause();listeningAudio=null;}}
 function buildListeningRound(){
  return shuffled(listeningLetters).slice(0,10).map(([answer,name])=>({
-  answer,name,audio:'assets/letter-audio/'+String(listeningLetters.findIndex(([letter])=>letter===answer)+1).padStart(2,'0')+'.mp3?v=noa3',choices:shuffled([answer,...shuffled(listeningLetters.filter(([letter])=>letter!==answer)).slice(0,2).map(([letter])=>letter)])
+  answer,name,audio:'assets/letter-audio/'+String(listeningLetters.findIndex(([letter])=>letter===answer)+1).padStart(2,'0')+'.mp3?v=noa4',choices:shuffled([answer,...shuffled(listeningLetters.filter(([letter])=>letter!==answer)).slice(0,2).map(([letter])=>letter)])
  }));
 }
 function startListeningGame(){
@@ -49,7 +49,7 @@ function renderListeningQuestion(){
  function speakLetter(){
   if(!active())return;
   const token=++speechToken;
-  stopListeningAudio();
+  stopListeningAudio();stopAnswerFeedback();
   const clip=new Audio(q.audio);
   listeningAudio=clip;
   const current=()=>active()&&token===speechToken;
@@ -69,6 +69,9 @@ function renderListeningQuestion(){
  choices.forEach(button=>button.onclick=()=>{
   if(!active()||button.disabled)return;
   attempts++;
+  speechToken++;stopListeningAudio();
+  listen.classList.remove('speaking');listen.setAttribute('aria-busy','false');
+  playAnswerFeedback(button.dataset.soundLetter===q.answer);
   if(button.dataset.soundLetter!==q.answer){
    button.classList.add('wrong');button.disabled=true;
    feedback.textContent='ניסיון טוב! אפשר לשמוע שוב ולנסות אות אחרת.';

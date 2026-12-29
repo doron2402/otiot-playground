@@ -21,3 +21,5 @@ Emoji artwork and 95 adapted coloring outlines are based on [Twemoji](https://gi
 ## Letter audio
 
 The 22 Hebrew clips were synthesized locally using the female Hebrew voice from [thewh1teagle/piper-he-noa](https://huggingface.co/thewh1teagle/piper-he-noa) (CC BY 4.0: https://creativecommons.org/licenses/by/4.0/), with explicitly supplied modern Hebrew IPA letter names. The clips speak each letter name once, with no introductory phrase and slightly slower pacing, normalized volume, and MP3 encoding. Only the generated clips are bundled, not the model. They play locally from the site without a speech service, API key, or data transmission.
+
+Answer feedback uses two short original sound effects (0.32 s success chime and 0.20 s error buzz), bundled locally. All letter and word quizzes play feedback on submitted answers, without delaying the UI.

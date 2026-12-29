@@ -59,6 +59,7 @@ function renderMissingQuestion(){
   if(solved||question.holes.some(index=>!answers[index]))return;
   attempts++;
   const wrong=question.holes.filter(index=>answers[index]!==question.letters[index]);
+  playAnswerFeedback(wrong.length===0);
   question.holes.forEach(index=>{const slot=app.querySelector(`[data-slot="${index}"]`);slot.classList.toggle('incorrect',wrong.includes(index));slot.classList.toggle('correct-slot',!wrong.includes(index));});
   if(wrong.length){selected=wrong[0];feedback.textContent='ניסיון טוב! ננסה שוב את המשבצות הכתומות. האותיות הנכונות כבר במקום.';refresh();return;}
   solved=true;missingGame.attempts.push(attempts);
@@ -69,7 +70,7 @@ function renderMissingQuestion(){
  };
  app.querySelector('#change-level').onclick=showMissingLevels;
  const listen=app.querySelector('#missing-listen');listen.hidden=!('speechSynthesis' in window);
- listen.onclick=()=>{window.speechSynthesis.cancel();const speech=new SpeechSynthesisUtterance(item.word);speech.lang='he-IL';speech.rate=.8;speech.onerror=()=>{feedback.textContent='ההקראה אינה זמינה כאן. אפשר לבקש ממבוגר לומר מה בתמונה.';};window.speechSynthesis.speak(speech);};
+ listen.onclick=()=>{stopAnswerFeedback();window.speechSynthesis.cancel();const speech=new SpeechSynthesisUtterance(item.word);speech.lang='he-IL';speech.rate=.8;speech.onerror=()=>{feedback.textContent='ההקראה אינה זמינה כאן. אפשר לבקש ממבוגר לומר מה בתמונה.';};window.speechSynthesis.speak(speech);};
  refresh();app.querySelector('h2').focus();
 }
 function showMissingResults(){

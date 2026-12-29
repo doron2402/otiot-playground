@@ -67,14 +67,14 @@ function renderQuestion(){
  app.innerHTML=`<section class="game"><div class="topline"><span>${escapeHtml(state.name)}, ${personalized('אתה מגלה אותיות!','את מגלה אותיות!')}</span><span>שאלה ${state.index+1} מתוך 10</span></div><div class="progress" aria-label="שאלה ${state.index+1} מתוך 10">${questions.map((_,i)=>`<i class="${i<state.index?'done':i===state.index?'current':''}"></i>`).join('')}</div><div class="card question-card"><span class="eyebrow">${q.kind==='start'?'מגלים את האות הראשונה':'מגלים את האות האחרונה'}</span><h2 tabindex="-1">באיזו אות המילה ${q.kind==='start'?'מתחילה':'מסתיימת'}?</h2><div class="picture"><img src="assets/${q.asset}.svg" alt="${q.word}"></div><button class="listen" type="button">♫ לשמוע את המילה</button><div class="answers" aria-label="בחירת אות">${q.choices.map(c=>`<button class="letter" aria-label="האות ${c}">${c}</button>`).join('')}</div><div class="feedback" role="status" aria-live="polite">${personalized('בחר','בחרי')} את האות המתאימה לתמונה.</div><button class="primary next" hidden>${state.index===9?'לסיכום ההצלחות':'לתמונה הבאה'}</button><p class="hint">גם כשמתבלבלים, לומדים משהו חדש.</p></div></section>`;
  app.querySelector('h2').focus();
  const listen=app.querySelector('.listen');
- if(!('speechSynthesis' in window)){listen.hidden=true;}else listen.addEventListener('click',()=>{window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(q.word);utterance.lang='he-IL';utterance.rate=.8;utterance.onerror=()=>{app.querySelector('.feedback').textContent='ההקראה אינה זמינה כאן. אפשר לבקש ממבוגר לומר מה רואים בתמונה.';};window.speechSynthesis.speak(utterance);});
+ if(!('speechSynthesis' in window)){listen.hidden=true;}else listen.addEventListener('click',()=>{stopAnswerFeedback();window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(q.word);utterance.lang='he-IL';utterance.rate=.8;utterance.onerror=()=>{app.querySelector('.feedback').textContent='ההקראה אינה זמינה כאן. אפשר לבקש ממבוגר לומר מה רואים בתמונה.';};window.speechSynthesis.speak(utterance);});
  app.querySelectorAll('.letter').forEach(button=>button.addEventListener('click',()=>answer(button.textContent)));
  app.querySelector('.next').addEventListener('click',()=>{window.speechSynthesis?.cancel();state.index++;state.index===questions.length?results():renderQuestion();});
 }
 /** Lock each question after one answer so the summary records actual first-choice success. @param {string} choice */
 function answer(choice){
  if(state.answers[state.index]!==undefined)return;
- const q=questions[state.index];state.answers[state.index]=choice;const correct=choice===q.answer;
+ const q=questions[state.index];state.answers[state.index]=choice;const correct=choice===q.answer;playAnswerFeedback(correct);
  app.querySelectorAll('.letter').forEach(button=>{button.disabled=true;if(button.textContent===q.answer)button.classList.add('correct');else if(button.textContent===choice)button.classList.add('wrong');});
  const feedback=app.querySelector('.feedback');feedback.classList.toggle('good',correct);
  feedback.textContent=(correct?`כל הכבוד, ${state.name}! `:'ניסיון טוב! לומדים יחד: ')+`${q.word} ${q.kind==='start'?'מתחילה':'מסתיימת'} באות ${q.answer}${q.answer==='ן'?' (נו״ן סופית)':''}.`+(correct?' הצלחת!':' בפעם הבאה יהיה קל יותר.');
