@@ -12,7 +12,7 @@ let listeningAudio=null;
 function stopListeningAudio(){if(listeningAudio){listeningAudio.pause();listeningAudio=null;}}
 function buildListeningRound(){
  return shuffled(listeningLetters).slice(0,10).map(([answer,name])=>({
-  answer,name,audio:'assets/letter-audio/'+String(listeningLetters.findIndex(([letter])=>letter===answer)+1).padStart(2,'0')+'.mp3?v=noa1',choices:shuffled([answer,...shuffled(listeningLetters.filter(([letter])=>letter!==answer)).slice(0,2).map(([letter])=>letter)])
+  answer,name,audio:'assets/letter-audio/'+String(listeningLetters.findIndex(([letter])=>letter===answer)+1).padStart(2,'0')+'.mp3?v=noa2',choices:shuffled([answer,...shuffled(listeningLetters.filter(([letter])=>letter!==answer)).slice(0,2).map(([letter])=>letter)])
  }));
 }
 function startListeningGame(){
