@@ -29,7 +29,7 @@ assert.equal(seen.size,27);
 assert.equal(vm.runInContext("handwritingOther('print')",ctx),'hand');
 assert.equal(vm.runInContext("handwritingOther('hand')",ctx),'print');
 assert.match(read('index.html'),/handwriting\.css\?v=1/);
-assert.match(read('index.html'),/handwriting-game\.js\?v=1.*app\.js\?v=11/);
+assert.match(read('index.html'),/handwriting-game\.js\?v=1.*app\.js\?v=12/);
 assert.match(read('app.js'),/querySelector\('#handwriting'\)\.onclick=showHandwritingMenu/);
 assert.match(read('handwriting-game.js'),/playAnswerFeedback\(correct\)/);
 const data=read('handwriting.css').match(/data:font\/ttf;base64,([A-Za-z0-9+/=]+)/);

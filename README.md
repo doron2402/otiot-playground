@@ -27,3 +27,6 @@ Answer feedback uses two short original sound effects (0.32 s success chime and 
 ## Hebrew handwriting font
 
 The handwriting game uses the original unmodified [Gveret Levin](https://github.com/AlefAlefAlef/gveret-levin) TTF from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/gveretlevin), embedded locally in `handwriting.css`. Copyright 2024 The Gveret Levin Project Authors. The full SIL Open Font License 1.1 is at `assets/handwriting-font-OFL.txt`. The font covers all 27 Hebrew forms and is distinct from the printed font. No network font service is contacted.
+
+### מטר מילים (Falling words)
+Ten gentle waves, target letters א–ת with real initial-letter matching, three familiar words per wave, selectable print/handwriting, stationary mode, pause, letter-only audio and optional original quiet WebAudio music. No points deducted for missed words.
